@@ -2,6 +2,32 @@ import type { Post } from "../../lib/posts";
 
 export const posts: Post[] = [
   {
+    slug: "multi-strand-vs-single-strand-pultrusion-lines",
+    title: "4-strand and 6-strand vs single-strand GFRP lines: why strand count decides plant survival",
+    summary: "A side-by-side operating comparison showing how pulling 4 or 6 GFRP bars simultaneously spreads fixed factory overheads to ₹14 per kg while single-strand pultrusion machines stall at ₹45 per kg conversion cost.",
+    date: "2026-11-30",
+    img: {
+      src: "/img/line-pithampur.jpg",
+      alt: "Multi-strand GFRP rebar pultrusion line operating at the Pithampur manufacturing plant",
+      cap: "Multi-strand GFRP rebar pultrusion line · Pithampur",
+    },
+    body: [
+      { t: "p", x: "A single-strand pultrusion machine and a six-strand GFRP rebar production line occupy almost the same factory floor and require nearly the same crew per shift. Yet one plant loses money on every kilogram it ships while the other clears operating margins at the same market selling price. In composite rebar manufacturing, raw glass roving and epoxy resin trade within tight price bands across India, so plant survival is governed by throughput per shift rather than machinery sticker price. When fixed shed rent, shift wages, and electrical base load are divided across one strand instead of four or six, conversion cost rises to a level where the plant cannot compete for civil or infrastructure tenders." },
+      { t: "h", x: "Output per hour: thermal cure limits vs strand count" },
+      { t: "p", x: "Pultrusion line speed is capped by resin reaction kinetics rather than motor torque. Heat enters the composite bar from the outer die wall and conducts inward, so the core of a 12 mm or 16 mm bar cures last. Pushing a single strand past 1.8 metres per minute through a standard die leaves an under-cured core with a glass transition temperature below the 100 °C threshold set in ASTM D7957, causing the batch to fail IS 18256:2023 tensile and transverse shear checks. Because single-bar pulling speed hits a physical ceiling, the only engineering path to commercial pultrusion machine output in kg per hour is running parallel dies simultaneously." },
+      { t: "p", x: "At a steady pulling speed of 1.4 to 1.8 metres per minute, a single 12 mm strand yields roughly 19 to 25 kg per hour. A low-speed single-strand unit running at 0.7 metres per minute drops to 9 to 12 kg per hour. By contrast, a 4-strand CT4 machine produces 80 to 95 kg per hour on 12 mm bar, and a 6-strand GFRP line such as the CT6 outputs 130 to 150 kg per hour across standard construction diameters from 8 mm to 16 mm. Increasing strand count multiplies plant tonnage without forcing dies beyond safe curing residence times." },
+      { t: "h", x: "Fixed overhead arithmetic: ₹14/kg vs ₹45/kg conversion cost" },
+      { t: "p", x: "Fixed factory expenses do not shrink when a buyer orders a smaller machine. A continuous pultrusion line still needs a 32-metre clear shed span of 4,000 to 6,000 square feet, costing ₹70,000 to ₹1,10,000 per month in industrial hubs like Pithampur or Sanand. It still requires at least two operators per shift, supervisory oversight, laboratory quality checks, and interest servicing on working capital. Across a 26-day operating month, fixed overhead plus base utilities sits between ₹4.5 lakh and ₹6.5 lakh regardless of how many strands run through the die." },
+      { t: "p", x: "Dividing that overhead by real output exposes the structural gap between machine formats. A single-strand or basic twin-strand unit delivering 8 to 15 tonnes per month carries ₹35 to ₹45 per kg in conversion cost before counting startup scrap. Adding ₹104 to ₹108 per kg for E-CR glass roving and structural epoxy resin pushes total factory cost past ₹145 per kg, leaving zero margin against competitive tenders. A 4-strand or 6-strand line producing 45 to 75 tonnes per month spreads the same shed and crew over four to six times the tonnage, holding total conversion cost at ₹12 to ₹16 per kg, typically settling near ₹14 per kg." },
+      { t: "h", x: "Specific power draw: kWh/kg across multi-strand dies" },
+      { t: "p", x: "Electricity costs amplify the throughput advantage on multi-strand equipment. Uninsulated single-strand machines lose substantial thermal energy to the shop floor through exposed band heaters and continuously pressurized hydraulic power packs, drawing 2.0 to 2.4 kWh per kg of finished rebar. At typical Indian HT industrial tariffs of ₹8 to ₹10 per kWh, power alone consumes ₹18 to ₹22 per kg." },
+      { t: "p", x: "An engineered multi-strand GFRP rebar production line integrates short-wave infrared preheating, vacuum-insulated ceramic tunnel kilns holding 250 °C, and a closed-loop servo caterpillar puller. Sharing one insulated curing tunnel and haul-off unit across four or six bars drops specific energy consumption to 0.7 to 0.9 kWh per kg, or roughly ₹6 to ₹8 per kg. Across an annual volume of 350 tonnes, that thermal and drive efficiency saves ₹35 lakh to ₹45 lakh in power bills." },
+      { t: "h", x: "Haul-off synchronization and IS 18256:2023 consistency" },
+      { t: "p", x: "Running four or six bars in parallel only delivers sellable output if every strand experiences identical pulling tension and residence time. Point-contact roller pullers slip unevenly when multiple bars run side by side, creating surface damage, diameter drift, and inconsistent helical rib pitch. That slippage lowers elastic modulus below the 50 GPa threshold required by IS 18256:2023 and leaves micro-voids that fail alkaline exposure tests." },
+      { t: "p", x: "Continuous caterpillar pullers with synchronized clamping pads grip all four or six strands uniformly along a flat track, paired with a common flying cut-off saw and automated coilers. Before committing capital to a 4-strand pultrusion machine or 6-strand line, inspect a live four-hour multi-bar run, measure specific kWh per kg at the main meter, and verify core degree of cure on the thickest diameter you intend to sell." },
+    ],
+  },
+  {
     slug: "gfrp-rebar-manufacturing-plant-setup-cost-india",
     title: "GFRP rebar manufacturing plant setup cost in India: capex, opex, and space requirements",
     summary: "A complete capital expenditure and operating cost breakdown for setting up an industrial GFRP rebar plant in India, covering multi-strand machinery, shed dimensions, electrical sanctions, BIS testing labs, and working capital.",
