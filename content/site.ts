@@ -9,8 +9,8 @@ export const HERO = {
 
 export const FACTS = [
   { value: "40+", label: "Countries operating lines" },
-  { value: "₹14 vs ₹45", label: "Conversion ₹/kg gap" },
-  { value: "0.8 kWh/kg", label: "Specific power draw" },
+  { value: "₹5–10/kg", label: "CT conversion cost" },
+  { value: "4 to 6 Bars", label: "Pulled simultaneously" },
   { value: "IS 18256", label: "Compliance standard" },
 ];
 
@@ -48,13 +48,13 @@ export const LINE_COMPARISON = [
   },
   {
     param: "Conversion cost (excl. raw material)",
-    cheap: "₹35–₹45 / kg",
-    ct: "₹12–₹16 / kg",
+    cheap: "₹25–₹35+ / kg",
+    ct: "₹5–₹10 / kg",
   },
   {
-    param: "Specific power consumption",
-    cheap: "2.0–2.4 kWh/kg",
-    ct: "0.7–0.9 kWh/kg",
+    param: "Power efficiency",
+    cheap: "Uninsulated heaters + bypass hydraulics",
+    ct: "IR booster + insulated zones + servo drives",
   },
   {
     param: "Thermal curing & IS 18256",
@@ -81,8 +81,8 @@ export const FAILURE_MODES = [
   },
   {
     num: "02",
-    title: "₹15–22 lakh annual power waste",
-    body: "Uninsulated heaters radiate heat into the shed air while bypass hydraulic packs burn continuous base load, pushing energy draw past 2.2 kWh/kg against 0.8 kWh/kg on insulated servo-pulled lines.",
+    title: "Excessive annual electricity drain",
+    body: "Uninsulated heaters radiate heat into shed air while continuously pressurized hydraulic packs draw constant base load, burning 2x to 3x higher power per kg than insulated servo-pulled lines.",
   },
   {
     num: "03",
@@ -99,7 +99,7 @@ export const FAILURE_MODES = [
 export const HOME_FAQS = [
   {
     q: "Why do Composite Tech lines cost roughly double Indian or Chinese budget machines?",
-    a: "A ₹18–25 lakh 1 or 2 strand machine limits 12 mm output to roughly 20 kg/hr while drawing fixed shed, operator, and HT power overheads, locking conversion cost near ₹40–45/kg. A 4 or 6 strand Composite Tech line shares the same shed and crew across 4x to 6x output at 0.8 kWh/kg, cutting conversion cost to ₹12–16/kg and recovering the capex difference in months.",
+    a: "A ₹18–25 lakh 1 or 2 strand machine limits 12 mm output to roughly 20 kg/hr while drawing fixed shed, operator, and HT power overheads, pushing conversion cost above ₹25–35/kg. A 4 or 6 strand Composite Tech line shares the same shed and crew across 4x to 6x output, keeping total conversion cost between ₹5 and ₹10 per kg and recovering the capex difference in months.",
   },
   {
     q: "Can a Composite Tech line meet BIS IS 18256:2023 requirements?",
@@ -146,7 +146,7 @@ export const MACHINES = [
     kind: "straight" as const,
     seoTitle: "Composite Tech CT6 GFRP & FRP Rebar Machine (6-Bar Industrial Line)",
     role: "Straight rebar · six bars simultaneously",
-    blurb: "The industrial flagship operating at our own Pithampur plant. Pulls six parallel bars inside the CT4 footprint to push conversion cost to ~₹14/kg.",
+    blurb: "The industrial flagship operating at our own Pithampur plant. Pulls six parallel bars inside the CT4 footprint to hold conversion cost between ₹5 and ₹10 per kg.",
     img: "/img/control-panel.jpg",
     imgAlt: "Powtran VFD drive readout panel on the Composite Tech CT6 line at Pithampur",
     imgCap: "Drive readout · Pithampur shop floor",

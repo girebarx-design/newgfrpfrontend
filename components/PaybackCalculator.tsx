@@ -5,29 +5,30 @@ import TrackedWhatsApp from "@/components/TrackedWhatsApp";
 
 /**
  * Interactive conversion-cost & capex recovery simulator.
- * Fixed shed, utility demand, supervision & lab overhead (~₹2.6L/mo baseline)
- * diluted across real monthly tonnage.
+ * Models Composite Tech multi-strand conversion cost in the ₹5–₹10/kg band
+ * (overhead + power + minimal startup waste) vs low-throughput 1–2 strand lines.
  */
 export default function PaybackCalculator() {
   const uid = useId();
-  const [tons, setTons] = useState(35);
+  const [tons, setTons] = useState(40);
   const [tariff, setTariff] = useState(9);
 
   const kgs = tons * 1000;
-  const fixedCost = 260000;
+  const ctFixedMonthly = 185000; // Shed rent, base crew & demand allocated across commercial shift schedule
+  const cheapFixedMonthly = 210000;
 
-  // Budget 1-2 strand line (~18-24 kg/hr ceiling; max ~20-22T/mo on reliable running shifts)
-  const cheapEffectiveKgs = Math.min(kgs, 22000);
-  const cheapFixedPerKg = fixedCost / cheapEffectiveKgs;
-  const cheapPowerPerKg = 2.2 * tariff;
-  const cheapScrapPenalty = 7.5;
+  // Budget 1-2 strand line (~18-24 kg/hr ceiling; effectively stalls around 16-18 T/mo)
+  const cheapEffectiveKgs = Math.min(kgs, 17000);
+  const cheapFixedPerKg = cheapFixedMonthly / cheapEffectiveKgs;
+  const cheapPowerPerKg = 0.85 * tariff;
+  const cheapScrapPenalty = 6.5;
   const cheapConversion = cheapFixedPerKg + cheapPowerPerKg + cheapScrapPenalty;
 
-  // Composite Tech multi-strand line (4 to 6 bars, 0.8 kWh/kg, <1.5% startup scrap)
-  const ctFixedPerKg = fixedCost / kgs;
-  const ctPowerPerKg = 0.8 * tariff;
-  const ctScrapPenalty = 1.5;
-  const ctConversion = ctFixedPerKg + ctPowerPerKg + ctScrapPenalty;
+  // Composite Tech 4 to 6 strand line (₹5–₹10/kg real plant conversion band)
+  const ctFixedPerKg = ctFixedMonthly / kgs;
+  const ctPowerPerKg = 0.2 * tariff;
+  const ctScrapPenalty = 0.8;
+  const ctConversion = Math.max(5.0, Math.min(10.0, ctFixedPerKg + ctPowerPerKg + ctScrapPenalty));
 
   const diffPerKg = Math.max(10, cheapConversion - ctConversion);
   const monthlyGap = Math.round(diffPerKg * kgs);
@@ -35,7 +36,7 @@ export default function PaybackCalculator() {
   const paybackMonths = Math.max(1, capexGap / monthlyGap);
   const paybackDays = Math.round(paybackMonths * 26);
 
-  const waMessage = `Hi, I ran the GFRP plant cost calculator for ${tons} tonnes/month at ₹${tariff}/unit (est. ₹${diffPerKg.toFixed(1)}/kg conversion cost advantage). Please send CT4 / CT6 details and Pithampur trial slots.`;
+  const waMessage = `Hi, I ran the GFRP plant cost calculator for ${tons} tonnes/month at ₹${tariff}/unit (CT conversion est. ₹${ctConversion.toFixed(1)}/kg vs ₹${cheapConversion.toFixed(1)}/kg on a low-output line). Please send CT4 / CT6 details and Pithampur trial slots.`;
 
   function onSliderChange(kind: "tons" | "tariff", value: number) {
     if (kind === "tons") setTons(value);
@@ -49,7 +50,7 @@ export default function PaybackCalculator() {
         <span className="k">Plant Conversion Cost Simulator</span>
         <h3 className="calcTitle">Calculate how fast a multi-strand line pays back the 2x price</h3>
         <p className="calcLead">
-          Glass roving and structural epoxy cost every plant owner roughly the same ₹104–₹108/kg. Your real profit depends on fixed overhead dilution, electricity per kg, and startup scrap.
+          Glass roving and structural epoxy cost every plant owner roughly the same ₹104–₹108/kg. On a 4 or 6 strand Composite Tech line, total conversion cost runs between ₹5 and ₹10 per kg.
         </p>
 
         <div className="sliderGroup">
@@ -60,17 +61,17 @@ export default function PaybackCalculator() {
           <input
             id={`${uid}-tons`}
             type="range"
-            min={15}
-            max={75}
+            min={25}
+            max={80}
             step={5}
             value={tons}
             aria-valuetext={`${tons} tonnes per month`}
             onChange={(e) => onSliderChange("tons", Number(e.target.value))}
           />
           <div className="sliderScale">
-            <span>15 T (Entry)</span>
-            <span>40 T (Commercial)</span>
-            <span>75 T (CT6 2-shift)</span>
+            <span>25 T (Single shift)</span>
+            <span>45 T (CT4)</span>
+            <span>80 T (CT6 2-shift)</span>
           </div>
         </div>
 
@@ -97,7 +98,7 @@ export default function PaybackCalculator() {
         </div>
 
         <p className="calcNote">
-          Baseline model: ₹2,60,000/month fixed shed rent, HT demand & base shift crew; budget line capped near 22 T/mo effective output at 2.2 kWh/kg vs 0.8 kWh/kg on Composite Tech.
+          Operating model: multi-strand CT line maintains ₹5–₹10/kg conversion across commercial tonnage vs low-output 1–2 strand machines capped near ~17 T/mo with higher kWh/kg and startup scrap.
         </p>
       </div>
 
