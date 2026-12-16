@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Nav, Foot } from "@/components/Chrome";
 
 export const metadata = {
-  title: "Page Not Found (404) | GFRP India",
+  title: "Page Not Found (404)",
   robots: { index: false, follow: true },
 };
 

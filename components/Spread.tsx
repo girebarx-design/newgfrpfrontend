@@ -3,10 +3,18 @@ import { Nav, Foot } from "@/components/Chrome";
 import { Jsonld, organisation } from "@/components/Jsonld";
 
 export function Spread({
-  here, eyebrow, title, answer, img, alt, cap, children, note,
+  here, eyebrow, title, answer, img, alt, cap, portrait, children, note,
 }: {
-  here: string; eyebrow: string; title: string; answer: string;
-  img: string; alt: string; cap: string; children: React.ReactNode; note?: string;
+  here: string;
+  eyebrow: string;
+  title: string;
+  answer: string;
+  img: string;
+  alt: string;
+  cap: string;
+  portrait?: boolean;
+  children: React.ReactNode;
+  note?: string;
 }) {
   return (
     <>
@@ -19,8 +27,17 @@ export function Spread({
             <h1>{title}</h1>
             <p className="ans">{answer}</p>
           </div>
-          <div className="pic">
-            <Image className="shot" src={img} alt={alt} width={1200} height={1500} />
+          <div className={`pic ${portrait ? "portrait" : ""}`}>
+            <Image
+              className="shot"
+              src={img}
+              alt={alt}
+              width={1200}
+              height={portrait ? 1500 : 900}
+              priority
+              fetchPriority="high"
+              sizes="(max-width: 860px) 100vw, 42vw"
+            />
             <span className="cap">{cap}</span>
           </div>
         </section>

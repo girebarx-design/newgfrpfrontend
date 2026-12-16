@@ -1,134 +1,285 @@
-// All site copy. Edit here — nothing reads from a database to render a page.
+// All site copy and verified machinery specifications.
 
 export const HERO = {
-  eyebrow: "Composite Tech · Official India Partner",
-  title: "GFRP & FRP rebar production lines",
+  eyebrow: "Composite Tech · Official India Partner · Pithampur, MP",
+  title: "GFRP & FRP Rebar Production Lines",
   titleQuiet: "in India",
-  sub: "We picked this line for our own factory in Pithampur before we ever sold one. Real pultrusion machinery engineered for IS 18256 compliance, lowest conversion cost, and continuous multi-shift production.",
+  sub: "The machine invoice is 10% of your plant budget. Power draw, line speed, and scrap decide the other 90%. We run Composite Tech lines at our own factory in Pithampur before we ever sold one.",
 };
 
 export const FACTS = [
-  { value: "40+", label: "Countries with these lines" },
-  { value: "Pithampur", label: "Our own plant" },
-  { value: "Moldova", label: "Where they are built" },
-  { value: "IS 18256", label: "What the bar is tested to" },
+  { value: "40+", label: "Countries operating lines" },
+  { value: "₹14 vs ₹45", label: "Conversion ₹/kg gap" },
+  { value: "0.8 kWh/kg", label: "Specific power draw" },
+  { value: "IS 18256", label: "Compliance standard" },
 ];
 
 export const COUNTRIES_NOTE =
   "Composite Tech has production lines running in over 40 countries, including the USA, Spain and Mexico.";
 
 export const HOME_ROWS = [
-  { label: "Our bias", title: "We want India making real GFRP, not lookalikes",
-    body: "We are not neutral and we would rather say why: every good line that starts here makes the whole industry harder to fake." },
-  { label: "Before buying", title: "Seventeen checks for any line, ours included",
-    body: "We send the full list to anyone who asks. It names no brand and recommends no machine." },
-  { label: "Verify us", title: "Ring the factory in Moldova yourself",
-    body: "Their number is on the visit page. So are owners of lines running in India." },
+  {
+    label: "Our bias",
+    title: "We run the line we sell, six days a week",
+    body: "When a line stops in Pithampur, our own rebar production stops. You get verified plant economics, not an equipment broker's pitch.",
+  },
+  {
+    label: "Before buying",
+    title: "Seventeen checks for any line, ours included",
+    body: "Power meter draw, startup scrap weight, heater recovery at 250 °C, and puller slippage checks you can run before wiring an advance.",
+  },
+  {
+    label: "Verify us",
+    title: "Ring the factory in Moldova yourself",
+    body: "Composite Tech's direct Moldova phone numbers and our Pithampur trial booking are open on the Visit page.",
+  },
 ];
 
+export const LINE_COMPARISON = [
+  {
+    param: "Strands running at once",
+    cheap: "1 or 2 bars",
+    ct: "4 to 6 bars (CT4 / CT6)",
+  },
+  {
+    param: "Sustained output (12 mm)",
+    cheap: "18–24 kg/hr",
+    ct: "80–150 kg/hr",
+  },
+  {
+    param: "Conversion cost (excl. raw material)",
+    cheap: "₹35–₹45 / kg",
+    ct: "₹12–₹16 / kg",
+  },
+  {
+    param: "Specific power consumption",
+    cheap: "2.0–2.4 kWh/kg",
+    ct: "0.7–0.9 kWh/kg",
+  },
+  {
+    param: "Thermal curing & IS 18256",
+    cheap: "Exposed band heaters; core under-cure risk",
+    ct: "IR booster + insulated heating; >95% cure",
+  },
+  {
+    param: "Pulling mechanism",
+    cheap: "Point rollers (slip on multi-bar)",
+    ct: "Synchronized caterpillar track puller",
+  },
+  {
+    param: "Target buyers",
+    cheap: "Local uncertified agro stakes",
+    ct: "Highways, metro rail, precast & structural jobs",
+  },
+] as const;
+
+export const FAILURE_MODES = [
+  {
+    num: "01",
+    title: "The 3-minute die plug",
+    body: "Pultrusion cannot pause for 15 minutes. If a cheap roller slips or roving wraps, wet resin inside a heated die crosslinks solid. Half an 8-hour shift goes into cooling, clearing, polishing, and re-stringing 60 roving ends.",
+  },
+  {
+    num: "02",
+    title: "₹15–22 lakh annual power waste",
+    body: "Uninsulated heaters radiate heat into the shed air while bypass hydraulic packs burn continuous base load, pushing energy draw past 2.2 kWh/kg against 0.8 kWh/kg on insulated servo-pulled lines.",
+  },
+  {
+    num: "03",
+    title: "100% dead-loss composite scrap",
+    body: "Uncalibrated heaters leave soft cores (Tg below 100 °C) and dry voids that fail IS 18256 alkali retention. Unlike steel, cured GFRP scrap cannot be melted and re-rolled.",
+  },
+  {
+    num: "04",
+    title: "Zero process support after delivery",
+    body: "Machinery fabricators copying frame photos have never run a rebar plant. When ambient humidity triggers voids or rib delamination, you troubleshoot alone at raw-material expense.",
+  },
+] as const;
+
+export const HOME_FAQS = [
+  {
+    q: "Why do Composite Tech lines cost roughly double Indian or Chinese budget machines?",
+    a: "A ₹18–25 lakh 1 or 2 strand machine limits 12 mm output to roughly 20 kg/hr while drawing fixed shed, operator, and HT power overheads, locking conversion cost near ₹40–45/kg. A 4 or 6 strand Composite Tech line shares the same shed and crew across 4x to 6x output at 0.8 kWh/kg, cutting conversion cost to ₹12–16/kg and recovering the capex difference in months.",
+  },
+  {
+    q: "Can a Composite Tech line meet BIS IS 18256:2023 requirements?",
+    a: "Yes. Multi-zone heated curing with IR booster reaches >95% degree of cure and >100 °C Tg across heavy bar diameters, paired with staged impregnation and synchronized helical ribbing to pass IS 18256 tensile modulus (>50 GPa) and alkaline retention (>80%) benchmarks when run with structural epoxy or vinyl ester resin.",
+  },
+  {
+    q: "How much total investment and shed space does a plant in India require?",
+    a: "Plan 32 metres clear linear length inside a 4,000–6,000 sq ft industrial shed, 60–80 kVA three-phase HT sanction, an in-house QC testing lab for BIS audits, and 30 days of roving and resin working capital. Total viable project capitalization typically sits between ₹1.35 Cr and ₹1.65 Cr.",
+  },
+  {
+    q: "Can I see a Composite Tech line running before buying?",
+    a: "Yes. Credific Ventures operates a CT6 production line commercially in Sector 3, Pithampur (near Indore Airport, MP). Prospective plant owners can book a four-hour continuous run, bring a stopwatch and weighing scale, check electricity meter readings, and measure startup scrap directly on the shop floor.",
+  },
+] as const;
+
 export const MACHINES = [
-  { slug: "ct2", name: "CT2", role: "Straight rebar · two bars",
-    blurb: "The entry line. Smallest footprint of the three and the usual starting point for a plant running one or two diameters.",
-    specs: [["2","Bars at once"],["3–20 mm","Diameter range"],["3-phase","Supply"],["Caterpillar","Puller type"]] },
-  { slug: "ct4", name: "CT4", role: "Straight rebar · four bars",
-    blurb: "The common choice. Enough line for a plant selling into private work with room to take a bigger order.",
-    specs: [["4","Bars at once"],["3–20 mm","Diameter range"],["31.5 × 5.2 × 2.5 m","Footprint L×W×H"],["Caterpillar","Puller type"]] },
-  { slug: "ct6", name: "CT6", role: "Straight rebar · six bars",
-    blurb: "What we run at Pithampur. Same footprint as the CT4, more bars through it.",
-    specs: [["6","Bars at once"],["3–20 mm","Diameter range"],["35 kW","Connected power"],["380 V","3-phase supply"]] },
-  { slug: "bent", name: "CNC bent", role: "Bent elements",
-    blurb: "Stirrups and shaped elements, cut and bent to drawing. Different economics from straight bar, usually better.",
-    specs: [["6–16 mm","Diameter range"],["CNC","Bending control"],["Programmable","Shape memory"],["Separate line","Not an attachment"]] },
-  { slug: "mesh", name: "CT1M / CT2M", role: "Mesh",
-    blurb: "Welded GFRP mesh for slabs and surface beds.",
-    specs: [["1 or 2","Mesh widths"],["Programmable","Grid spacing"],["Roll or sheet","Output form"],["Separate line","Not an attachment"]] },
+  {
+    slug: "ct2",
+    name: "CT2",
+    kind: "straight" as const,
+    seoTitle: "Composite Tech CT2 GFRP & FRP Rebar Machine (2-Bar Pultrusion Line)",
+    role: "Straight rebar · two bars simultaneously",
+    blurb: "The entry production line engineered to Composite Tech curing and puller standards. Compact footprint for regional plants starting with core diameters before scaling.",
+    img: "/img/line-overview.jpg",
+    imgAlt: "Composite Tech multi-zone pultrusion line full 3D layout from creel to winder",
+    imgCap: "Full line layout · creel to dual winders",
+    specs: [["2", "Bars at once"], ["3–20 mm", "Diameter range"], ["3-phase", "Industrial supply"], ["Caterpillar", "Haul-off puller"]],
+  },
+  {
+    slug: "ct4",
+    name: "CT4",
+    kind: "straight" as const,
+    seoTitle: "Composite Tech CT4 GFRP & FRP Rebar Machine (4-Bar Pultrusion Line)",
+    role: "Straight rebar · four bars simultaneously",
+    blurb: "The standard commercial configuration for private construction supply and highway barrier contracts, balancing capex against 80–95 kg/hr conversion efficiency.",
+    img: "/img/line-pithampur-clean.jpg",
+    imgAlt: "Composite Tech multi-strand GFRP rebar pultrusion line installed in Pithampur",
+    imgCap: "Composite Tech straight-rebar pultrusion section",
+    specs: [["4", "Bars at once"], ["3–20 mm", "Diameter range"], ["31.5 × 5.2 × 2.5 m", "Footprint L×W×H"], ["Caterpillar", "Haul-off puller"]],
+  },
+  {
+    slug: "ct6",
+    name: "CT6",
+    kind: "straight" as const,
+    seoTitle: "Composite Tech CT6 GFRP & FRP Rebar Machine (6-Bar Industrial Line)",
+    role: "Straight rebar · six bars simultaneously",
+    blurb: "The industrial flagship operating at our own Pithampur plant. Pulls six parallel bars inside the CT4 footprint to push conversion cost to ~₹14/kg.",
+    img: "/img/control-panel.jpg",
+    imgAlt: "Powtran VFD drive readout panel on the Composite Tech CT6 line at Pithampur",
+    imgCap: "Drive readout · Pithampur shop floor",
+    specs: [["6", "Bars at once"], ["3–20 mm", "Diameter range"], ["35 kW", "Connected power"], ["380 V", "3-phase supply"]],
+  },
+  {
+    slug: "bent",
+    name: "CNC bent",
+    kind: "bent" as const,
+    seoTitle: "Composite Tech CNC Bent GFRP Stirrup & Hook Making Machine",
+    role: "Bent elements · stirrups, hooks & shear links",
+    blurb: "Dedicated CNC thermoforming line for factory-bent stirrups, U-bars, and L-hooks. Cured GFRP cannot be cold-bent on site, creating the highest-margin product tier.",
+    img: "/img/store.jpg",
+    imgAlt: "Coiled and formed GFRP reinforcement elements manufactured on Composite Tech lines",
+    imgCap: "Structural epoxy GFRP elements ready for dispatch",
+    specs: [["6–16 mm", "Diameter range"], ["CNC", "Bending control"], ["Programmable", "Shape memory"], ["Dedicated line", "Not an attachment"]],
+  },
+  {
+    slug: "mesh",
+    name: "CT1M / CT2M",
+    kind: "mesh" as const,
+    seoTitle: "Composite Tech CT1M & CT2M GFRP Reinforcing Mesh Production Line",
+    role: "Mesh · continuous cross-wire bonded grid",
+    blurb: "Automated continuous GFRP mesh production line with synchronized transverse wire feeding and thermal node curing for industrial floors, precast, and shotcrete.",
+    img: "/img/composite-tech-production-line.jpg",
+    imgAlt: "Composite Tech GFRP reinforcing mesh production roll emerging from line",
+    imgCap: "Welded/bonded GFRP reinforcing mesh roll · Composite Tech",
+    specs: [["1 or 2", "Mesh widths"], ["Programmable", "Grid spacing"], ["Roll or sheet", "Output form"], ["Dedicated line", "Not an attachment"]],
+  },
 ] as const;
 
 export const STATIONS = [
-  ["01","Creel","Roving feeds from racks at the back of the line. How evenly it feeds decides whether the bar holds a consistent section."],
-  ["02","Roving dryer","Drives moisture out before the fibre meets resin. Moisture at this point is a defect you cannot see until the bar is tested."],
-  ["03","Impregnation module","Resin introduced in stages rather than one bath. Dry fibre left inside a bar is a void, and voids are where alkali attack starts."],
-  ["04","Twisting and ribbing","Helical wrap and surface applied before cure. Whether rib distance can be changed, and stays synced to pulling speed, decides how much of your day goes on resetting the line."],
-  ["05","Curing · infrared booster","Short-wave infrared passes through the glass and is absorbed by the resin, so the bar begins curing from the inside out."],
-  ["06","Curing · tunnel kiln","Conventional curing follows the booster. The two together are the curing section, and the kiln is where heaters either hold 250 °C or fade."],
-  ["07","Cooling module","Controlled cooling. Too fast and you lock stress into the bar."],
-  ["08","Pulling device","Grips along a length rather than at points. This is what holds tolerance, and where you watch for slippage on a multi-bar run."],
-  ["09","Cutting device","To length, automatically. Manual measure means a man, a tape, and a variance you will argue about with customers."],
-  ["10","Winder","Coiled for despatch. Compact coils or large ones — large coils cost you more to ship, to every customer, for the life of the plant."],
+  ["01", "Creel", "Roving feeds from tensioned racks at the back of the line. Consistent tension prevents twist voids and holds cross-section tolerance."],
+  ["02", "Roving preheater", "Drives moisture off glass roving before impregnation. Residual moisture turns into microscopic voids that fail alkali tests."],
+  ["03", "Impregnation module", "Multi-stage resin wetting ensures every filament is coated with minimal air entrapment and tight fibre-resin ratio."],
+  ["04", "Twisting and ribbing", "Helical wrap and profile applied prior to cure, electronically synced to pulling speed so rib pitch never drifts across speed changes."],
+  ["05", "IR booster heater", "Short-wave infrared heats the bar from the glass core outward before surface gelation traps volatiles."],
+  ["06", "Stationary curing zones", "Multi-zone heated sections holding steady 250 °C+ profiles across continuous shifts so core cure meets IS 18256 Tg requirements."],
+  ["07", "Air & water cooling", "Controlled two-stage cooling sets external geometry without locking internal thermal stress into thick bars."],
+  ["08", "Caterpillar puller", "Continuous flat-track clamping distributes grip uniformly across multiple bars, eliminating point slippage and surface scoring."],
+  ["09", "Flying cut-off & winder", "Automatic length cutting for straight bars and compact dual coiling for 4–12 mm sizes to cut freight volume per truck."],
+] as const;
+
+export const BENT_STATIONS = [
+  ["01", "Creel feed", "Unwinds continuous glass roving under controlled tension suited for tight-radius bending deformation."],
+  ["02", "Roving preheater", "Removes surface moisture from fibres prior to resin contact so bent corners retain core strength."],
+  ["03", "Resin bath", "Thorough epoxy or vinyl ester impregnation engineered for controlled gel viscosity during shaping."],
+  ["04", "Linear haul-off & balance", "Meters wetted composite strand cleanly through weight-balancing guides ahead of forming."],
+  ["05", "CNC bending station", "Programmable pin and table actuators form uncured wet rod into stirrups, L-hooks, and closed rectangles to drawing."],
+  ["06", "Shape-retention curing", "Controlled heating chamber cures the bent profile without opening the corner radius or delaminating outer fibres."],
+  ["07", "Automated trim & unload", "Trims tail ends cleanly and ejects finished stirrup batches ready for bar-bending schedules."],
+] as const;
+
+export const MESH_STATIONS = [
+  ["01", "Multi-tier creel & dryer", "Feeds longitudinal rovings simultaneously across the working sheet width through moisture-removal heaters."],
+  ["02", "Longitudinal impregnation", "Coats parallel longitudinal strands evenly with resin before matrix cross-linking begins."],
+  ["03", "Transverse cross-wire feeder", "Feeds wetted perpendicular strands across the longitudinal web at programmable grid apertures (50 to 200 mm)."],
+  ["04", "Thermal node pressing", "Presses intersecting uncured longitudinal and transverse strands together so nodes cure as one structural joint."],
+  ["05", "Infrared & heated curing", "Sustainably cures both sheet webs and node intersections past 95% degree of cure without distortion."],
+  ["06", "Cooling & flat caterpillar haul", "Maintains grid squareness and tight aperture tolerance across wide mesh mats without edge skew."],
+  ["07", "Coiler or flat sheet shear", "Coils light floor mesh onto compact mandrels or shears thick structural precast panels to project length."],
 ] as const;
 
 export const MATERIALS_NOTE =
-  "The lines also run basalt and carbon fibre, and epoxy, vinyl ester or polyester resin systems.";
+  "Composite Tech lines run E-CR or E-glass roving (and basalt or carbon fibre) with structural epoxy, vinyl ester, or polyester resin systems.";
 
 export const AUDIT_INTRO =
   "Three questions about you first. They decide how strict the rest of this needs to be.";
 
 export const BUYER_CHECKS = [
-  ["Cheapest possible start, or a setup built to grow","One of those buys a machine. The other buys a plant. They are not the same purchase."],
-  ["A brand, or just something that produces","If you cannot say which, the machine will decide it for you."],
-  ["Do you intend to export, ever","Say yes now and the requirements change immediately. Say no later and you have lost nothing."],
+  ["Cheapest possible start, or a setup built to grow", "One buys a machine. The other buys a viable plant. They are not the same purchase."],
+  ["A brand that passes tenders, or generic rod", "Civil contractors demand NABL/BIS compliance before releasing retention money."],
+  ["Do you intend to export, ever", "Export buyers audit cure, Tg, and lot scatter tightly. Build for those specs on day one."],
 ] as const;
 
 export const AUDIT = [
   { group: "See it working", items: [
-    ["Insist on a working line, not a demo unit","Your future depends on this one. A demo unit proves the machine can be switched on, nothing more."],
-    ["Watch production speed live for at least 30 minutes","Continuously. Not a burst at the fastest diameter while someone talks over it."],
-    ["Time the start of the line","Shift time lost at startup, and again after every stoppage, comes out of your month whether you count it or not."],
-    ["Scrap at start and during production","Both numbers. They are different, and the second one repeats every shift."],
+    ["Insist on a working production line, not a demo unit", "A short idle demonstration proves motors turn on. Watching real rebar run proves stability."],
+    ["Watch production speed live for at least 30 minutes", "Time continuous multi-bar production at 12 mm or 16 mm, not a burst on thin 4 mm wire."],
+    ["Time the cold start of the line", "Shift time lost heating up and stabilizing scrap comes straight out of your monthly margin."],
+    ["Weigh scrap at startup and steady state", "Both numbers, on a floor scale in front of you. Cured composite scrap cannot be recycled."],
   ]},
   { group: "How the line is built", items: [
-    ["Is there a preheater to remove moisture","Moisture in the roving before impregnation is a defect you cannot see until the bar is tested."],
-    ["Do the heaters hold temperature","Not whether they reach it. Whether they hold it."],
-    ["Can the heaters sustain 250 °C and above","Cheap heaters fade the moment you push them, and undercured bar fails on the bench."],
-    ["Automatic cutting to length, or manual measure","Manual measure is a man, a tape and a variance you will be arguing about with customers."],
-    ["Can ribbing distance be changed, and is it synced","If it is not synced you are correcting it by hand for the life of the plant."],
-    ["Does rib distance need readjusting every time pulling speed changes","This is the question most people never think to ask, and it decides how much of your day is spent resetting the line."],
+    ["Verify a dedicated roving preheater", "Moisture on glass roving before resin impregnation creates hidden internal voids."],
+    ["Check temperature stability under load", "Not whether heaters briefly touch 250 °C empty, whether they hold it when wet bars draw heat."],
+    ["Confirm core cure at rated speed", "Thick 12–20 mm bars cure last at the core. Check Tg and DSC cure results on bar pulled fast."],
+    ["Automated length cutter vs tape measure", "Manual cutting produces length variation customers reject on construction sites."],
+    ["Rib pitch synced to line speed", "Unsynced winding heads force operators to re-adjust pitch manually every speed change."],
+    ["Independent multi-zone heating controllers", "Closed-loop zones handle exothermic spikes instead of blistering bar surfaces."],
   ]},
   { group: "What it costs to run", items: [
-    ["Power consumption","A 10 kW difference is roughly ₹10 lakh a year. Ask for the meter reading, not the connected load."],
-    ["Slippage when running multiple bars at once","Watch it with your own eyes on a multi-bar run. Slippage is lost metres and inconsistent bar."],
-    ["How often the pulling-side rollers need changing","And what a set costs. Ask for it in writing."],
-    ["Large coils or compact coils","Large coils cost you more to ship to every customer, for the life of the plant."],
-    ["Your cost of production, fully loaded","Rent, labour, electricity, interest, depreciation. Your focus is the lowest cost of production, not the lowest cost machine."],
+    ["Measure kWh/kg on the electric meter", "A 10 kW efficiency gap equals roughly ₹8–10 lakh annually in HT industrial electricity bills."],
+    ["Inspect multi-bar puller slippage", "Point rollers slip when running 4 or 6 bars side by side, destroying rib pitch and surface."],
+    ["Ask puller pad replacement life in writing", "Consumable polyurethane rollers or dies dictate maintenance stoppages."],
+    ["Check coiled freight volume", "Compact automatic winders cut transport volume per tonne versus bulky oversized spools."],
+    ["Calculate loaded conversion cost per kg", "Add shed rent, HT demand, labour, interest, and depreciation divided by real monthly kg."],
   ]},
   { group: "Who you are buying from", items: [
-    ["Tensile strength of the bar their line produces","Tested on bar from the run you watched, not a sample they brought with them."],
-    ["Can the supplier actually guide you on manufacturing","Many machine makers are copying a design and do not understand the technicalities. It matters on the day something fails and you need them to know why."],
+    ["Test bar tensile strength from the run you watched", "Specify IS 18256 anchored grips (ASTM D7205) on bars pulled during your visit."],
+    ["Confirm factory manufacturing experience", "Ask which commercial rebar factory the supplier operates daily to validate process recipes."],
   ]},
 ] as const;
 
 export const START = [
-  ["Land and shed","About 32 metres of clear length for the line, plus room for raw material and finished coils."],
-  ["Power","A sanctioned three-phase connection. Get the application in early — this is the step that slips."],
-  ["Raw material","Glass roving and resin. Which system you choose decides your cost and which projects will take your bar."],
-  ["People","Two operators a shift and someone who can run a test. Training is part of what we supply."],
-  ["Testing","A lab, or an arrangement with one. You cannot sell into specified work without reports."],
-  ["Time","About eighteen months from decision to a plant that pays for itself."],
+  ["Land and shed", "About 32 metres of unobstructed length for the line, plus storage for glass pallets and coils (4,000–6,000 sq ft total)."],
+  ["Sanctioned power", "60–80 kVA three-phase industrial connection. File the HT application early because utility sanctions take the longest."],
+  ["Raw materials", "Direct-draw E-CR glass roving and structural epoxy (or polyester for non-structural agro). Resin choice dictates compliance."],
+  ["Operating team", "Two trained operators per shift plus one QC lab technician. Full operator training is supplied with installation."],
+  ["Testing laboratory", "In-house muffle furnace, 0.1 mg balance, shear fixture, and water bath setup for BIS CM/L (IS 18256) audits."],
+  ["Working capital & timeline", "Plan 14–18 months from decision to commercial payback, backed by 30 days of raw-material buffer."],
 ] as const;
 
 export const DRIVERS = [
-  ["Cold start to first good metre","Ask how long from cold until the first metre you can sell. Time it yourself, then multiply by two starts a day and 300 days."],
-  ["Startup scrap","In kilograms, weighed in front of you. You bought that material. You also pay to get rid of it."],
-  ["Diameter changeover","Count the changeovers in a month and multiply by the time each takes. Most people underestimate this one."],
-  ["Steady-state scrap","Measured after the line settles. Apply it to a year of your planned tonnage."],
-  ["Power per kilogram","The meter reading, not the connected load."],
-  ["Manual stations","Count the positions needing a man standing at them. In India this is an availability problem more than a cost problem."],
+  ["Cold start to saleable metre", "Measure exact minutes from switch-on to the first meter you can invoice, multiplied across every shift."],
+  ["Startup scrap weight", "Weighed directly on a digital scale. Scrap consumes ₹105/kg raw material plus disposal fees."],
+  ["Diameter changeover time", "Multiply minutes lost switching dies and tensioners by monthly order size changes."],
+  ["Steady-state scrap rate", "Track continuous split-strand and rib breaks across 4-hour runs, not 10-minute bursts."],
+  ["Electricity per kilogram", "Read actual kWh/kg at the feeder panel rather than brochure heater wattage ratings."],
+  ["Labour heads per shift", "Count positions requiring constant operator intervention; automated winders and cutters eliminate idle hands."],
 ] as const;
 
 export const VISIT = [
-  ["Where","Pithampur, Madhya Pradesh","Nearest airport Indore. Bring a stopwatch and a weighing scale."],
-  ["What you see","Four hours of continuous production","Your diameter, your surface finish. Not a twenty-minute demo."],
+  ["Where", "Pithampur, Madhya Pradesh", "35 minutes from Indore Airport. Bring a stopwatch, vernier caliper, and a weighing scale."],
+  ["What you see", "Four hours of continuous production", "Commercial running diameters on our CT6 line, live power meter readouts, and finished coils."],
 ] as const;
 
-// Published by Composite-Tech at composite-tech.com/contacts
-// Moldova numbers published by Composite-Tech at composite-tech.com/contacts
 export const CT_CONTACT = [
-  ["India · GFRP India","+91 95300 13034"],
-  ["India · email","partner@gfrpindia.com"],
-  ["Moldova · Composite-Tech","+373 60 400 669"],
-  ["Moldova · WhatsApp","+373 61 010 889"],
-  ["Moldova · email","info@composite-tech.com"],
-  ["Moldova · address","Chișinău, str. Eugen Coca 41g"],
+  ["India · GFRP India", "+91 95300 13034"],
+  ["India · email", "partner@gfrpindia.com"],
+  ["Moldova · Composite-Tech", "+373 60 400 669"],
+  ["Moldova · WhatsApp", "+373 61 010 889"],
+  ["Moldova · email", "info@composite-tech.com"],
+  ["Moldova · address", "Chișinău, str. Eugen Coca 41g"],
 ] as const;
 
 export const OUR_ADDRESS = [
@@ -141,7 +292,7 @@ export const OUR_ADDRESS = [
 export const OUR_COORDS = { lat: 22.620868440974593, lng: 75.60417733762182 };
 
 export const DISCLOSURE =
-  "GFRP India is run by Credific Ventures Private Limited, Pithampur, Madhya Pradesh. We make RebarX GFRP rebar and we are the India partner for Composite Tech machine lines. We picked this line for our own factory before we ever sold one.";
+  "GFRP India is operated by Credific Ventures Private Limited (Pithampur, MP). We manufacture RebarX GFRP rebar and represent Composite Tech production lines in India. Credific Ventures is the machinery and bar manufacturer, not the project Engineer of Record (EOR). Independent structural design review applies for project use.";
 
 export const BIAS =
-  "We have a bias and it is worth stating plainly. We want India making real GFRP rebar. There is already too much material in this market that looks like GFRP and does not behave like it, and every plant that starts on a line which cannot hold tolerance makes that worse — for the industry, and for whoever ends up with that bar in their slab. So we would rather help you set up a line that produces material an engineer can rely on than sell you a machine you will resent.";
+  "We have a plain commercial bias: we want Indian manufacturers producing genuine structural GFRP rebar that passes IS 18256, not lookalike rod that discredits composite reinforcement across civil engineering sites. Setting up reliable multi-strand production lines grows the entire category for everyone.";

@@ -1,55 +1,65 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 /**
- * Composite Tech's own CT6 footage as a silent looping background
- * (youtube.com/watch?v=W1ywFzQaqHU on @compositetechrebar66).
- *
- * URL-param autoplay (?autoplay=1&mute=1) is unreliable across browsers for
- * embedded iframes — Chrome loaded the player but left it paused on its
- * thumbnail rather than starting it. The IFrame Player API's explicit
- * mute() + playVideo() call, made from our own JS after the player reports
- * ready, is YouTube's documented fix for exactly this and is what actually
- * starts playback.
+ * Immediate SSR machinery backdrop (/img/line-pithampur-clean.jpg) for instant LCP
+ * on both desktop and mobile (eliminates black load voids). On desktop non-reduced-motion
+ * viewports, overlays silent Composite Tech CT6 production footage via YouTube IFrame API.
  */
 const VIDEO_ID = "W1ywFzQaqHU";
 
 declare global {
   interface Window {
-    YT?: { Player: new (el: HTMLElement, opts: Record<string, unknown>) => unknown };
+    YT?: {
+      Player: new (el: HTMLElement, opts: Record<string, unknown>) => { destroy?: () => void };
+    };
     onYouTubeIframeAPIReady?: () => void;
   }
 }
 
 export default function HeroVideo() {
-  const [allowMotion, setAllowMotion] = useState(false);
+  const [mountVideo, setMountVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<{ destroy?: () => void } | null>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setAllowMotion(!mq.matches);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wide = window.matchMedia("(min-width: 861px)").matches;
+    if (!reduce && wide) setMountVideo(true);
   }, []);
 
   useEffect(() => {
-    if (!allowMotion || !hostRef.current) return;
+    if (!mountVideo || !hostRef.current) return;
 
     function create() {
       if (!hostRef.current || !window.YT) return;
       playerRef.current = new window.YT.Player(hostRef.current, {
         videoId: VIDEO_ID,
         playerVars: {
-          autoplay: 1, mute: 1, loop: 1, playlist: VIDEO_ID,
-          controls: 0, modestbranding: 1, rel: 0, playsinline: 1,
-          iv_load_policy: 3, disablekb: 1, fs: 0,
+          autoplay: 1,
+          mute: 1,
+          loop: 1,
+          playlist: VIDEO_ID,
+          controls: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1,
+          iv_load_policy: 3,
+          disablekb: 1,
+          fs: 0,
         },
         events: {
           onReady: (e: { target: { mute: () => void; playVideo: () => void } }) => {
             e.target.mute();
             e.target.playVideo();
           },
+          onStateChange: (e: { data: number }) => {
+            if (e.data === 1) setVideoReady(true);
+          },
         },
-      }) as { destroy?: () => void };
+      });
     }
 
     if (window.YT?.Player) {
@@ -63,16 +73,33 @@ export default function HeroVideo() {
         document.body.appendChild(tag);
       }
       const prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => { prev?.(); create(); };
+      window.onYouTubeIframeAPIReady = () => {
+        prev?.();
+        create();
+      };
     }
 
-    return () => { playerRef.current?.destroy?.(); };
-  }, [allowMotion]);
+    return () => {
+      playerRef.current?.destroy?.();
+    };
+  }, [mountVideo]);
 
-  if (!allowMotion) return null;
   return (
-    <div className="heroVideo" aria-hidden="true">
-      <div ref={hostRef} />
+    <div className="heroMedia" aria-hidden="true">
+      <Image
+        src="/img/line-pithampur-clean.jpg"
+        alt="Composite Tech continuous GFRP rebar pultrusion line operating at Pithampur"
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="heroPoster"
+      />
+      {mountVideo && (
+        <div className={`heroVideo ${videoReady ? "is-playing" : ""}`}>
+          <div ref={hostRef} />
+        </div>
+      )}
     </div>
   );
 }

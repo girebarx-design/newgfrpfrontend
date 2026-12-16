@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Spread } from "@/components/Spread";
+import TrackedWhatsApp from "@/components/TrackedWhatsApp";
 import { Jsonld, breadcrumb } from "@/components/Jsonld";
 import { getPost, getPosts } from "@/lib/posts";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
@@ -61,8 +62,31 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             )
           )}
         </article>
-        <p style={{ marginTop: 34 }}>
-          <Link className="lnk" href="/blog">← All writing</Link>
+        <div className="ctaBox" style={{ marginTop: 42 }}>
+          <div>
+            <span className="k">Planning a Plant in India?</span>
+            <h3>Compare Composite Tech CT4 / CT6 Specs &amp; Conversion Cost</h3>
+            <p>
+              Watch a 4-hour live run in Pithampur, inspect actual kWh/kg meter draw, or request machinery pricing on WhatsApp.
+            </p>
+          </div>
+          <div className="ctaBtns">
+            <TrackedWhatsApp
+              source={`blog_${p.slug}`}
+              label="Request Machine Quote on WhatsApp"
+              message={`Hi, I read your article "${p.title}" and want details/quotation on Composite Tech GFRP rebar lines.`}
+            />
+            <Link className="btnGhost" href="/#calculator">
+              Run Payback Calculator →
+            </Link>
+            <Link className="btnGhost" href="/machines">
+              View All Machines →
+            </Link>
+          </div>
+        </div>
+
+        <p style={{ marginTop: 28 }}>
+          <Link className="lnk" href="/blog">← All engineering notes</Link>
         </p>
       </Spread>
     </>

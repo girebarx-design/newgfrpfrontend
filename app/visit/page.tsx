@@ -2,7 +2,7 @@ import { Nav, Foot } from "@/components/Chrome";
 import { Jsonld, organisation, breadcrumb } from "@/components/Jsonld";
 import { VISIT, CT_CONTACT, OUR_ADDRESS, OUR_COORDS } from "@/content/site";
 import EnquiryForm from "@/components/EnquiryForm";
-import { WHATSAPP_NUMBER, WHATSAPP_TEXT } from "@/lib/site";
+import TrackedWhatsApp from "@/components/TrackedWhatsApp";
 
 export const metadata = {
   title: "Visit the GFRP Rebar Plant in Pithampur, India",
@@ -12,37 +12,28 @@ export const metadata = {
 };
 
 export default function Visit() {
-  const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
   return (
     <>
       <Jsonld data={organisation} />
-      <Jsonld data={breadcrumb([["Home","/"],["Visit us","/visit"]])} />
+      <Jsonld data={breadcrumb([["Home", "/"], ["Visit us", "/visit"]])} />
       <Nav here="/visit" />
       <main>
         <section className="sp visitHero">
           <div>
-            <span className="k">Visit</span>
+            <span className="k">Visit Pithampur</span>
             <h1>Come and stand next to it.</h1>
             <p className="ans">
-              Four hours of continuous production, your diameter. We would rather you measured
-              than took our word for it.
+              Four hours of continuous production on commercial diameters. Bring a stopwatch, caliper, and weighing scale instead of taking our word for it.
             </p>
-            <a className="wa" href={wa} target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
-                <path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1s-.8 1-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4 0-.2-.2-.2-.5-.4z" />
-              </svg>
-              <span>Message us on WhatsApp</span>
-              <em>{WHATSAPP_NUMBER.slice(2)}</em>
-            </a>
+            <TrackedWhatsApp source="visit_hero" label="Message us on WhatsApp" />
           </div>
 
-          <div className="formCard">
-            <span className="k">Or tell us where you are</span>
+          <div className="formCard" id="enquiry">
+            <span className="k">Request machine quotation &amp; trial slot</span>
             <p style={{ fontSize: 14, color: "var(--dim)", fontWeight: 300, marginTop: 8 }}>
-              Five fields. It tells us enough to send you something useful rather than a brochure.
+              Five fields. Enough for us to reply with floor layouts, kVA sizing, and Pithampur trial availability instead of a generic brochure.
             </p>
-            <EnquiryForm />
+            <EnquiryForm source="visit" />
           </div>
         </section>
 
@@ -72,9 +63,11 @@ export default function Visit() {
                   {OUR_ADDRESS.map((l) => <span key={l} style={{ display: "block" }}>{l}</span>)}
                 </address>
                 <a
-                  className="lnk" style={{ marginTop: 14 }}
+                  className="lnk"
+                  style={{ marginTop: 14 }}
                   href={`https://www.google.com/maps/dir/?api=1&destination=${OUR_COORDS.lat},${OUR_COORDS.lng}`}
-                  target="_blank" rel="noopener"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Get directions →
                 </a>
@@ -85,8 +78,7 @@ export default function Visit() {
           <div style={{ marginTop: 46, maxWidth: "44rem" }}>
             <h2 className="grp">Don’t take our word for it. Ring the factory.</h2>
             <p style={{ fontSize: 15, color: "var(--dim)", fontWeight: 300, marginBottom: 18 }}>
-              Composite-Tech are in Moldova and they answer. Ask them whatever you would ask us,
-              including what they think of us.
+              Composite-Tech build the equipment in Moldova and answer direct calls. Ask them whatever you would ask us, including what they think of our setup in Pithampur.
             </p>
             <div className="specs">
               {CT_CONTACT.map(([l, v]) => (

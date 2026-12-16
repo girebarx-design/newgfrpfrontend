@@ -105,3 +105,15 @@ export function breadcrumb(trail: [string, string][]) {
     })),
   };
 }
+
+export function faqSchema(items: readonly { readonly q: string; readonly a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
+}
