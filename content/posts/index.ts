@@ -2,6 +2,25 @@ import type { Post } from "../../lib/posts";
 
 export const posts: Post[] = [
   {
+    slug: "irc-137-gfrp-bars-road-projects-requirements",
+    title: "IRC:137-2022: what a GFRP bar must meet before it goes into a road project",
+    summary: "IRC:137-2022 limits road-project GFRP bars to vinyl ester resin with E-CR or R glass, lists the components where they may be used, and sets lot testing and site rules that a plant has to plan for.",
+    date: "2026-12-17",
+    body: [
+      { t: "p", x: "A GFRP plant that wants to supply road work has to read IRC:137-2022 before it buys resin. The Indian Roads Congress published it in October 2022 as guidelines for using glass fibre reinforced polymer bars in road projects, and it is narrower than many producers assume. It fixes the resin and the glass, names the components where the bars may go, and sets a testing load that falls on the manufacturer. The points below come from that first edition. Check for later amendments and read the tender before quoting." },
+      { t: "h", x: "Resin and glass are fixed" },
+      { t: "p", x: "The guideline permits only bars made with vinyl ester resin systems and glass fibres classified as E-CR or R that meet ASTM D578. Epoxy and polyester bars are outside it. A line that runs epoxy can make a good bar and still not have a product that fits a road tender written to this document. A producer planning both markets needs separate resin handling, cure settings, labelling and test records for the vinyl ester lots." },
+      { t: "h", x: "Where the bars are allowed" },
+      { t: "p", x: "The permitted list includes approach slabs, bridge decks and deck overlays, slab culverts and box culverts, concrete pavements, retaining walls, noise barriers, crash barriers and bridge parapets, pedestrian railings, bulkheads, mechanically stabilised earth wall panels, drainage structures and plain concrete components. The guideline says GFRP bars shall not be used in any other concrete component of a road project. Design follows the AASHTO, ACI, CSA and other references it names for each component, with loads taken from IRC and MoRTH specifications." },
+      { t: "h", x: "The properties checked on every lot" },
+      { t: "p", x: "Straight bars need at least 70 percent fibre by mass, a glass transition temperature of at least 100 °C, at least 95 percent degree of cure and a tensile modulus of at least 44.8 GPa. Moisture absorption is limited to 0.25 percent short term and 1.0 percent long term. Transverse shear strength must reach 152 MPa and block pull-out bond strength 7.6 MPa. The alkali test is run under sustained load for three months, and straight bars must keep at least 70 percent of their tensile strength." },
+      { t: "p", x: "Sampling is where the cost sits. The straight bar table asks for ten specimens per lot for measured area, guaranteed tensile strength and modulus, and three to five for most other properties. Product qualification needs at least 24 samples, in groups of eight or more, from at least three production lots. The guaranteed tensile strength a manufacturer declares cannot exceed the mean minus three standard deviations, so a line with uneven fibre tension or uneven cure loses design value even when its average looks healthy." },
+      { t: "h", x: "Bends, sizes and site rules" },
+      { t: "p", x: "Bent bars must be shaped before the resin is fully cured, with an inside bend radius of at least three bar diameters up to M25 and four for M29 and M32. A 90 degree bend must retain more than 60 percent of the guaranteed tensile strength. On site, bending, straightening, shear cutting, thermal cutting and mechanical couplers are not allowed. Splices are lap splices approved by the engineer, chairs must be GFRP, and bars are tied with plastic straps or plastic coated wire." },
+      { t: "p", x: "The bar size table follows ASTM D7957 nominal diameters such as 9.5, 12.7 and 15.9 mm, which do not match the round millimetre sizes most Indian buyers ask for. Compare the required cross-sectional area and breaking load for the size on the drawing against what your die actually produces. Raise any mismatch with the engineer before supply, because the guideline does not let the site swap one diameter for another." },
+    ],
+  },
+  {
     slug: "gfrp-mesh-welding-production-line-specifications",
     title: "GFRP reinforcing mesh production lines: continuous cross-wire feeding, thermal bonding, and machine setup",
     summary: "How dedicated composite reinforcing mesh machines synchronize longitudinal roving pultrusion, continuous cross-wire indexing, and thermal node bonding to meet IS 18256:2023 durability baselines for slabs, precast panels, and shotcrete.",
